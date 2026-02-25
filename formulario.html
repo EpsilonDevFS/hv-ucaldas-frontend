@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | HV Universidad de Caldas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .bg-navy { background-color: #001f3f; }
+        .text-navy { color: #001f3f; }
+        .step-active { border-color: #001f3f; color: #001f3f; border-width: 4px; }
+        .hidden-step { display: none; }
+        .loader { border-top-color: #001f3f; animation: spinner 1.5s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="bg-navy p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="https://www.ucaldas.edu.co/portal/wp-content/uploads/2024/03/09-Logo-y-nombre-derecha-blanco.png.webp" class="h-12">
+            <span class="text-white font-bold hidden md:inline">Portal de Registro</span>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-10 max-w-4xl">
+        <div class="mb-12 flex justify-between items-center relative">
+            <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-200 -z-10"></div>
+            <div id="step-indicators" class="w-full flex justify-between">
+                <div class="w-10 h-10 rounded-full bg-navy text-white flex items-center justify-center font-bold">1</div>
+                <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">2</div>
+                <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">3</div>
+                <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">4</div>
+                <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold">5</div>
+            </div>
+        </div>
+
+        <form id="hvForm" class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+            
+            <div class="step" id="step-1">
+                <h2 class="text-2xl font-bold text-navy mb-6 flex items-center">
+                    <i data-lucide="user" class="mr-2"></i> Información Personal
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Nombre Completo *</label>
+                        <input type="text" name="nombre" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-navy outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Fecha de Nacimiento *</label>
+                        <input type="date" id="fecha_nac" name="fecha_nac" required class="w-full p-3 border rounded-lg" onchange="validarEdadVacunas()">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">¿Tiene hijos?</label>
+                        <select name="tiene_hijos" onchange="toggleHijos(this.value)" class="w-full p-3 border rounded-lg">
+                            <option value="No">No</option>
+                            <option value="Si">Sí</option>
+                        </select>
+                    </div>
+                    <div id="campo_hijos" class="hidden">
+                        <label class="block text-sm font-semibold mb-2">Número de hijos</label>
+                        <input type="number" name="num_hijos" class="w-full p-3 border rounded-lg">
+                    </div>
+                </div>
+            </div>
+
+            <div class="step hidden-step" id="step-5">
+                <h2 class="text-2xl font-bold text-navy mb-6 flex items-center">
+                    <i data-lucide="file-text" class="mr-2"></i> Documentos (PDF/JPG)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border-2 border-dashed border-gray-300 p-6 rounded-xl text-center hover:border-navy transition-colors">
+                        <input type="file" name="doc_cedula" class="hidden" id="f1">
+                        <label for="f1" class="cursor-pointer">
+                            <i data-lucide="upload-cloud" class="mx-auto mb-2 text-gray-400"></i>
+                            <span class="text-sm">Cédula de Ciudadanía</span>
+                        </label>
+                    </div>
+                    </div>
+            </div>
+
+            <div class="mt-10 flex justify-between">
+                <button type="button" id="prevBtn" onclick="changeStep(-1)" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-bold hidden">Anterior</button>
+                <button type="button" id="nextBtn" onclick="changeStep(1)" class="px-6 py-3 bg-navy text-white rounded-lg font-bold ml-auto">Siguiente</button>
+                <button type="submit" id="submitBtn" class="px-6 py-3 bg-green-600 text-white rounded-lg font-bold hidden">Finalizar y Generar HV</button>
+            </div>
+        </form>
+    </main>
+
+    <div id="loader" class="fixed inset-0 bg-white/90 z-50 flex flex-col items-center justify-center hidden">
+        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-16 w-16 mb-4"></div>
+        <p class="text-navy font-bold animate-pulse">Procesando tu Hoja de Vida...</p>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let currentStep = 1;
+
+        function changeStep(n) {
+            const steps = document.querySelectorAll(".step");
+            steps[currentStep-1].classList.add("hidden-step");
+            currentStep += n;
+            steps[currentStep-1].classList.remove("hidden-step");
+            
+            // UI Updates
+            document.getElementById("prevBtn").classList.toggle("hidden", currentStep === 1);
+            document.getElementById("nextBtn").classList.toggle("hidden", currentStep === 5);
+            document.getElementById("submitBtn").classList.toggle("hidden", currentStep !== 5);
+        }
+
+        function toggleHijos(val) {
+            document.getElementById("campo_hijos").classList.toggle("hidden", val === "No");
+        }
+
+        function validarEdadVacunas() {
+            const fecha = new Date(document.getElementById('fecha_nac').value);
+            const edad = new Date().getFullYear() - fecha.getFullYear();
+            // Lógica para deshabilitar campos de vacunas según edad
+        }
+    </script>
+</body>
+</html>

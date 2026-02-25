@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | UCaldas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50 flex">
+
+    <aside class="w-64 bg-navy min-h-screen text-white p-6 hidden md:block">
+        <img src="https://www.ucaldas.edu.co/portal/wp-content/uploads/2024/03/09-Logo-y-nombre-derecha-blanco.png.webp" class="mb-10">
+        <nav class="space-y-4">
+            <a href="#" class="flex items-center p-3 bg-white/10 rounded-lg"><i data-lucide="layout-dashboard" class="mr-3"></i> Dashboard</a>
+            <a href="#" class="flex items-center p-3 hover:bg-white/5 rounded-lg"><i data-lucide="users" class="mr-3"></i> Estudiantes</a>
+            <a href="#" class="flex items-center p-3 hover:bg-white/5 rounded-lg"><i data-lucide="alert-triangle" class="mr-3"></i> Alertas Docs</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-8">
+        <header class="flex justify-between items-center mb-10">
+            <h1 class="text-2xl font-bold text-navy">Panel Administrativo</h1>
+            <div class="flex items-center space-x-4">
+                <input type="text" placeholder="Buscar estudiante..." class="p-2 border rounded-lg w-64">
+                <button class="bg-navy text-white px-4 py-2 rounded-lg flex items-center">
+                    <i data-lucide="download" class="mr-2 w-4"></i> Exportar
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-navy">
+                <p class="text-sm text-gray-500 uppercase">Total Registros</p>
+                <p class="text-3xl font-bold">1,284</p>
+            </div>
+            </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm mb-10">
+            <h3 class="font-bold mb-4 text-navy">Estudiantes por Programa</h3>
+            <canvas id="programasChart" height="100"></canvas>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-slate-50 border-b">
+                    <tr>
+                        <th class="p-4 font-bold text-navy">Código</th>
+                        <th class="p-4 font-bold text-navy">Nombre</th>
+                        <th class="p-4 font-bold text-navy">Programa</th>
+                        <th class="p-4 font-bold text-navy">Estado</th>
+                        <th class="p-4 font-bold text-navy">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-4">120191234</td>
+                        <td class="p-4">Juan Pérez</td>
+                        <td class="p-4">Medicina</td>
+                        <td class="p-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Completo</span></td>
+                        <td class="p-4">
+                            <button class="text-navy hover:underline font-bold">Ver PDF</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        
+        // Chart.js init
+        const ctx = document.getElementById('programasChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Medicina', 'Enfermería', 'Regencia', 'Posgrados'],
+                datasets: [{
+                    label: 'Estudiantes',
+                    data: [450, 320, 280, 234],
+                    backgroundColor: '#001f3f'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

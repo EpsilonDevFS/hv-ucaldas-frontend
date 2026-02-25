@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HV Universidad de Caldas | Sistema de Gestión de Hojas de Vida</title>
+    <meta name="description" content="Portal oficial para la gestión de hojas de vida de estudiantes de la Universidad de Caldas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .bg-navy { background-color: #001f3f; }
+        .text-navy { color: #001f3f; }
+        .border-navy { border-color: #001f3f; }
+        .hover-navy:hover { background-color: #002d5c; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans">
+
+    <header class="bg-navy py-8 shadow-lg">
+        <div class="container mx-auto px-4 flex flex-col items-center">
+            <img src="https://www.ucaldas.edu.co/portal/wp-content/uploads/2024/03/09-Logo-y-nombre-derecha-blanco.png.webp" 
+                 alt="Logo Universidad de Caldas" class="h-24 md:h-32 mb-4 object-contain">
+            <h1 class="text-white text-xl md:text-2xl font-light tracking-widest uppercase">Sistema de Gestión de Hojas de Vida</h1>
+        </div>
+    </header>
+
+    <section class="py-16 md:py-24 bg-slate-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-navy mb-6">Tu perfil profesional comienza aquí</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
+                Plataforma exclusiva para estudiantes de la Universidad de Caldas. Centraliza tu información académica, certificaciones y salud en un solo lugar.
+            </p>
+            <div id="auth-section">
+                <a href="formulario.html" class="inline-flex items-center px-8 py-4 bg-navy text-white font-bold rounded-lg hover-navy transition-all transform hover:scale-105 shadow-xl">
+                    <i data-lucide="user-plus" class="mr-2"></i> Comenzar Registro
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
+                <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="zap" class="text-navy w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Registro Rápido</h3>
+                <p class="text-slate-500 text-sm">Proceso optimizado en 5 pasos intuitivos.</p>
+            </div>
+            <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
+                <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="download" class="text-navy w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Descarga Instantánea</h3>
+                <p class="text-slate-500 text-sm">Obtén tu PDF consolidado al instante.</p>
+            </div>
+            <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
+                <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="refresh-cw" class="text-navy w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Actualización Fácil</h3>
+                <p class="text-slate-500 text-sm">Modifica tus datos desde cualquier dispositivo.</p>
+            </div>
+            <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
+                <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="shield-check" class="text-navy w-8 h-8"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Seguro y Confidencial</h3>
+                <p class="text-slate-500 text-sm">Protección de datos bajo Ley 1581 de 2012.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl font-bold text-center text-navy mb-12">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <details class="group bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <summary class="list-none flex justify-between items-center cursor-pointer font-semibold text-navy">
+                        ¿Quiénes pueden registrarse?
+                        <i data-lucide="chevron-down" class="group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="mt-4 text-slate-600">Estudiantes activos de pregrado y posgrado con correo institucional @ucaldas.edu.co.</p>
+                </details>
+                </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy text-white py-12 border-t-4 border-yellow-500">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">© 2026 Universidad de Caldas - Sistema de Gestión de Talento Humano Estudiantil</p>
+            <div class="flex justify-center space-x-6 text-sm opacity-75">
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Habeas Data</a>
+                <a href="#">Soporte Técnico</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        // Lógica de verificación de sesión (Simulada para demo, conectar con backend)
+        window.onload = () => {
+            const user = localStorage.getItem('userEmail');
+            if (user && user.endsWith('@ucaldas.edu.co')) {
+                document.getElementById('auth-section').innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <p class="mb-4 text-navy font-bold">Bienvenido, ${user}</p>
+                        <a href="formulario.html" class="px-8 py-3 bg-navy text-white rounded-lg">Ir a mi Formulario</a>
+                    </div>
+                `;
+            }
+        };
+    </script>
+</body>
+</html>
